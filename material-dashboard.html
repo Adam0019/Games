@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Material Dashboard</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Navigation Bar */
+      .navbar {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .navbar.scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+      }
+
+      .navbar .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar.scrolled .logo {
+        color: #333;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .navbar.scrolled .nav-links a {
+        color: #333;
+      }
+
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .upgrade-btn {
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        color: white !important;
+        padding: 0.7rem 1.5rem !important;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
+      }
+
+      .upgrade-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(238, 90, 36, 0.4);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 120px 0 80px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="300" cy="700" r="120" fill="url(%23a)"/></svg>')
+          no-repeat center center;
+        background-size: cover;
+        opacity: 0.3;
+      }
+
+      .hero .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 0.5rem;
+        animation: fadeInUp 1s ease-out 0.2s both;
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8);
+        animation: fadeInUp 1s ease-out 0.4s both;
+      }
+
+      /* Stats Section */
+      .stats {
+        padding: 80px 0;
+        background: white;
+        position: relative;
+        margin-top: -50px;
+        border-radius: 50px 50px 0 0;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .stats .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        text-align: center;
+      }
+
+      .stat-card {
+        padding: 2rem;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+
+      .stat-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .stat-card:hover .stat-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #333;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-description {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Features Section */
+      .features {
+        padding: 80px 0;
+        background: #f8f9fa;
+      }
+
+      .features .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+
+      .section-title p {
+        font-size: 1.1rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 3rem;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      }
+
+      .feature-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        font-size: 2.5rem;
+        color: white;
+      }
+
+      .feature-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+
+      .feature-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .feature-card {
+          padding: 2rem;
+        }
+      }
+
+      /* Loading Animation */
+      .loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <a href="#" class="logo">Material Kit 3</a>
+        <ul class="nav-links">
+          <li><a href="#" onclick="showSection('pages')">📄 Pages</a></li>
+          <li><a href="#" onclick="showSection('sections')">📋 Sections</a></li>
+          <li><a href="#" onclick="showSection('docs')">📚 Docs</a></li>
+          <li><a href="#" onclick="showSection('github')">🔗 Github</a></li>
+          <li><a href="#" class="upgrade-btn">Upgrade to Pro</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>Material Kit 3</h1>
+        <p>Free & Open Source Web UI Kit built over Bootstrap 5.</p>
+        <p class="subtitle">
+          Join over 1.6 million developers around the world.
+        </p>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card fade-in">
+            <div class="stat-icon">🔧</div>
+            <div class="stat-number" data-count="70">0</div>
+            <div class="stat-label">Coded Elements</div>
+            <div class="stat-description">
+              From buttons, to inputs, navbars, alerts or cards, you are covered
+            </div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-icon">🎨</div>
+            <div class="stat-number" data-count="15">0</div>
+            <div class="stat-label">Design Blocks</div>
+            <div class="stat-description">
+              Mix the sections, change the colors and unleash your creativity
+            </div>
+          </div>
+          <div class="stat-card fade-in">
+            <div class="stat-icon">📄</div>
+            <div class="stat-number" data-count="4">0</div>
+            <div class="stat-label">Pages</div>
+            <div class="stat-description">
+              Save 3-4 weeks of work when you use our pre-made pages for your
+              website
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Everything You Need</h2>
+          <p>
+            Powerful components and features to build your next project faster
+            and better.
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card fade-in">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">Fast Performance</div>
+            <div class="feature-description">
+              Optimized for speed with minimal bundle size and efficient
+              rendering.
+            </div>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">📱</div>
+            <div class="feature-title">Mobile First</div>
+            <div class="feature-description">
+              Fully responsive design that works perfectly on all devices.
+            </div>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🎯</div>
+            <div class="feature-title">Easy to Use</div>
+            <div class="feature-description">
+              Simple API and comprehensive documentation to get you started
+              quickly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Loading screen
+      window.addEventListener('load', function() {
+          setTimeout(() => {
+              document.getElementById('loading').style.opacity = '0';
+              setTimeout(() => {
+                  document.getElementById('loading').style.display = 'none';
+              }, 500);
+          }, 1000);
+      });
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', function() {
+          const navbar = document.getElementById('navbar');
+          if (window.scrollY > 50) {
+              navbar.classList.add('scrolled');
+          } else {
+              navbar.classList.remove('scrolled');
+          }
+      });
+
+      // Counter animation
+      function animateCounter(element) {
+          const target = parseInt(element.getAttribute('data-count'));
+          const increment = target / 50;
+          let current = 0;
+
+          const timer = setInterval(() => {
+              current += increment;
+              element.textContent = Math.floor(current);
+
+              if (current >= target) {
+                  element.textContent = target;
+                  clearInterval(timer);
+              }
+          }, 30);
+      }
+
+      // Intersection Observer for animations
+      const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  entry.target.classList.add('visible');
+
+                  // Animate counters
+                  const counter = entry.target.querySelector('[data-count]');
+                  if (counter && !counter.classList.contains('counted')) {
+                      counter.classList.add('counted');
+                      animateCounter(counter);
+                  }
+              }
+          });
+      }, observerOptions);
+
+      // Observe all fade-in elements - moved inside DOMContentLoaded
+      document.addEventListener('DOMContentLoaded', function() {
+          // Initialize fade elements observer first
+          const fadeElements = document.querySelectorAll('.fade-in');
+          fadeElements.forEach(el => observer.observe(el));
+
+      // Section navigation with enhanced dropdown functionality
+      function showSection(section) {
+          // Close any open dropdowns
+          document.querySelectorAll('.dropdown').forEach(dropdown => {
+              dropdown.style.opacity = '0';
+              dropdown.style.visibility = 'hidden';
+          });
+
+          alert(`Navigating to ${section.charAt(0).toUpperCase() + section.slice(1)} section`);
+      }
+
+      // Enhanced dropdown functionality
+      document.addEventListener('DOMContentLoaded', function() {
+          const navItems = document.querySelectorAll('.nav-item');
+          let currentTimeout;
+
+          navItems.forEach(item => {
+              const dropdown = item.querySelector('.dropdown');
+              if (dropdown) {
+                  // Show dropdown on hover
+                  item.addEventListener('mouseenter', function() {
+                      clearTimeout(currentTimeout);
+                      dropdown.style.opacity = '1';
+                      dropdown.style.visibility = 'visible';
+                      dropdown.style.transform = 'translateX(-50%) translateY(0)';
+                  });
+
+                  // Hide dropdown when leaving
+                  item.addEventListener('mouseleave', function() {
+                      currentTimeout = setTimeout(() => {
+                          dropdown.style.opacity = '0';
+                          dropdown.style.visibility = 'hidden';
+                          dropdown.style.transform = 'translateX(-50%) translateY(-10px)';
+                      }, 150);
+                  });
+
+                  // Handle dropdown item clicks
+                  const dropdownItems = dropdown.querySelectorAll('.dropdown-item');
+                  dropdownItems.forEach(dropdownItem => {
+                      dropdownItem.addEventListener('click', function(e) {
+                          e.preventDefault();
+                          const text = this.textContent;
+                          alert(`Selected: ${text}`);
+
+                          // Close dropdown after selection
+                          dropdown.style.opacity = '0';
+                          dropdown.style.visibility = 'hidden';
+                      });
+                  });
+              }
+          });
+      });
+
+      // Smooth scrolling for internal links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+              e.preventDefault();
+              const target = document.querySelector(this.getAttribute('href'));
+              if (target) {
+                  target.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start'
+                  });
+              }
+          });
+      });
+
+      // Add some interactive effects
+      document.querySelectorAll('.stat-card, .feature-card').forEach(card => {
+          card.addEventListener('mouseenter', function() {
+              this.style.transform = 'translateY(-10px) scale(1.02)';
+          });
+
+          card.addEventListener('mouseleave', function() {
+              this.style.transform = 'translateY(0) scale(1)';
+          });
+      });
+
+      // PHP-like functionality simulation (since we can't use actual PHP in browser)
+      const dashboardData = {
+          stats: {
+              elements: 70,
+              blocks: 15,
+              pages: 4,
+              users: 1600000
+          },
+          features: [
+              {
+                  icon: '⚡',
+                  title: 'Fast Performance',
+                  description: 'Optimized for speed with minimal bundle size and efficient rendering.'
+              },
+              {
+                  icon: '📱',
+                  title: 'Mobile First',
+                  description: 'Fully responsive design that works perfectly on all devices.'
+              },
+              {
+                  icon: '🎯',
+                  title: 'Easy to Use',
+                  description: 'Simple API and comprehensive documentation to get you started quickly.'
+              }
+          ]
+      };
+
+      // Simulate PHP data processing
+      function processData() {
+          console.log('Processing dashboard data...', dashboardData);
+          return dashboardData;
+      }
+
+      // Initialize dashboard with processed data
+      document.addEventListener('DOMContentLoaded', function() {
+          const data = processData();
+          console.log('Dashboard initialized with data:', data);
+      });
+    </script>
+  </body>
+</html>
